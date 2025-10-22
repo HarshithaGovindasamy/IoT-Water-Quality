@@ -1,0 +1,107 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f0f2f5; /* Light background */
+    color: #333;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.container {
+    background-color: #ffffff;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    max-width: 900px;
+    width: 95%;
+}
+
+h1 {
+    color: #007bff; /* Primary blue for title */
+    text-align: center;
+    margin-bottom: 5px;
+}
+
+p {
+    text-align: center;
+    color: #666;
+    margin-bottom: 25px;
+}
+
+/* --- Controls/Buttons Styling --- */
+.controls {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.controls button {
+    background-color: #28a745; /* Green for action */
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    margin: 0 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s, transform 0.1s;
+}
+
+.controls button:hover {
+    background-color: #218838;
+}
+
+.controls button:active {
+    transform: scale(0.98);
+}
+
+/* Style the download button differently */
+.controls button:last-child {
+    background-color: #17a2b8; /* Cyan for download */
+}
+
+.controls button:last-child:hover {
+    background-color: #138496;
+}
+
+/* --- Table Styling --- */
+#sensorTable {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+#sensorTable thead tr {
+    background-color: #007bff;
+    color: white;
+    text-align: left;
+}
+
+#sensorTable th, #sensorTable td {
+    padding: 15px 20px;
+    border: 1px solid #ddd;
+}
+
+#sensorTable tbody tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+/* Highlight the latest reading (first row in tbody) */
+#sensorTable tbody tr:first-child {
+    background-color: #fff3cd; /* Light yellow highlight */
+    font-weight: bold;
+}
+
+#sensorTable tbody tr:hover {
+    background-color: #f1f1f1;
+}
+
+/* Adjust cell alignment */
+#sensorTable td {
+    text-align: center;
+}
+#sensorTable td:first-child {
+    text-align: left; /* Keep timestamp left-aligned */
+}

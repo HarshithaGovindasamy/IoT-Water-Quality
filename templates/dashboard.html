@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>IoT Water Quality Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body onload="fetchData()">
+  <div class="container">
+    <h1>💧 IoT-Based Water Quality Dashboard</h1>
+    <p>Real-time data simulation and monitoring for SDG 6 compliance</p> 
+
+    <div class="controls">
+      <button onclick="fetchData()">Refresh Data Now</button>
+      <button onclick="downloadReport()">Download Report</button>
+    </div>
+
+    <table id="sensorTable">
+      <thead>
+        <tr>
+          <th>Timestamp</th>
+          <th>Temperature (°C)</th>
+          <th>pH Level</th>
+          <th>Turbidity (NTU)</th>
+          <th>Conductivity (µS/cm)</th>
+          <th style="width: 120px;">Quality Status</th> 
+        </tr>
+      </thead>
+      <tbody id="sensorBody">
+        </tbody>
+    </table>
+  </div>
+
+  <script>
+    async function fetchData() {
+      try {
+        const response = await fetch('/data');
+        if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
+        }
+        const data = await response.json();
+
+        const tbody = document.getElementById("sensorBody");
+        const now = new Date().toLocaleString();
+        
+        // Get the status and determine the CSS class
+        const rowClass = data.status === "Poor" ? "status-poor" : "status-good";
+        
+        // Combine alerts into a string for the tooltip
+        const alertList = data.alerts.join('; ');
+
+        // Create a new row element
+        const row = document.createElement('tr');
+        row.className = rowClass; // Apply the status color class
+        
+        // Insert the new Status column (data.status)
+        row.innerHTML = `
+          <td>${now}</td>
+          <td>${data.temperature}</td>
+          <td>${data.ph}</td>
+          <td>${data.turbidity}</td>
+          <td>${data.conductivity}</td>
+          <td title="${alertList}">${data.status}</td> 
+        `;
+        
+        // Insert the new row at the top of the table body
+        tbody.prepend(row); 
+
+      } catch (error) {
+        console.error("Failed to fetch sensor data:", error);
+        alert("Could not connect to sensor data feed. Ensure the Flask server is running.");
+      }
+    }
+
+    function downloadReport() {
+      window.location.href = '/download';
+    }
+  </script>
+</body>
+</html>
